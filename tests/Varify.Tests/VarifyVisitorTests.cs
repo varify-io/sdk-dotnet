@@ -20,6 +20,31 @@ public sealed class VarifyVisitorTests
     }
 
     [Fact]
+    public async Task HasReadAssignments_TurnsTrueWithTheFirstRead()
+    {
+        var visitor = await Visitor(Fixtures.VisitorId + ".269-311_48812-48838");
+        var before = visitor.HasReadAssignments;
+
+        visitor.GetAssignment(424242);
+
+        Assert.False(before);
+        Assert.True(visitor.HasReadAssignments);
+    }
+
+    [Fact]
+    public void Untracked_SeesTheOriginalAndTracksNothing()
+    {
+        var visitor = VarifyVisitor.Untracked();
+
+        var assignment = visitor.GetAssignment(48812);
+
+        Assert.True(assignment.IsOriginal);
+        Assert.Null(visitor.Id);
+        Assert.False(visitor.NeedsCookieWrite);
+        Assert.Equal("", visitor.RenderTrackingSnippet());
+    }
+
+    [Fact]
     public async Task RenderTrackingSnippet_RendersNothingBeforeAnExperimentIsRead()
     {
         var visitor = await Visitor(Fixtures.VisitorId + ".269-311_48812-48838");

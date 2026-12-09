@@ -33,6 +33,8 @@ Varify.VarifyRequest.VarifyRequest(string? cookieValue, string? forceParameter, 
 Varify.VarifyVisitor
 Varify.VarifyVisitor.CookieValue.get -> string!
 Varify.VarifyVisitor.GetAssignment(long experimentId) -> Varify.Assignment!
+Varify.VarifyVisitor.HasReadAssignments.get -> bool
 Varify.VarifyVisitor.Id.get -> string?
 Varify.VarifyVisitor.NeedsCookieWrite.get -> bool
 Varify.VarifyVisitor.RenderTrackingSnippet(string? nonce = null) -> string!
+static Varify.VarifyVisitor.Untracked() -> Varify.VarifyVisitor!

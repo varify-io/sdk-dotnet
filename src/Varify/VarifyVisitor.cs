@@ -17,7 +17,14 @@ public sealed class VarifyVisitor
     }
 
     /// <summary>
-    /// The id Varify buckets this visitor by, e.g. to store next to your own user id. <see langword="null"/> for bots.
+    /// A visitor without an id who sees the original of every experiment and tracks nothing, for a request the SDK
+    /// didn't evaluate. Create one per request, like any visitor.
+    /// </summary>
+    public static VarifyVisitor Untracked() => new(null);
+
+    /// <summary>
+    /// The id Varify buckets this visitor by, e.g. to store next to your own user id. <see langword="null"/> for bots
+    /// and <see cref="Untracked"/> visitors.
     /// </summary>
     public string? Id => _evaluation?.State.VisitorId;
 
@@ -27,7 +34,13 @@ public sealed class VarifyVisitor
     /// </summary>
     public bool NeedsCookieWrite => _evaluation?.Changed ?? false;
 
-    /// <summary>The value for the <c>varify</c> cookie; empty for bots.</summary>
+    /// <summary>
+    /// Whether <see cref="GetAssignment"/> was called. A response rendered after that depends on the visitor's
+    /// assignments and must not be stored by a shared cache.
+    /// </summary>
+    public bool HasReadAssignments => _read.Count > 0;
+
+    /// <summary>The value for the <c>varify</c> cookie; empty for bots and <see cref="Untracked"/> visitors.</summary>
     public string CookieValue => _evaluation is null ? "" : CookieCodec.Encode(_evaluation.State);
 
     /// <summary>

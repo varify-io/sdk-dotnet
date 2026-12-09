@@ -32,8 +32,9 @@ var visitor = await varify.GetVisitorAsync(new VarifyRequest(
 if (visitor.NeedsCookieWrite)
 {
     // Write visitor.CookieValue as the `varify` cookie: httpOnly, SameSite=Lax, 400 days.
-    // Keep this response out of every shared cache.
 }
+// Keep responses out of shared caches that write the cookie or whose page read an assignment
+// (visitor.HasReadAssignments).
 
 var assignment = visitor.GetAssignment(269);
 if (assignment.Is(311))
@@ -60,6 +61,8 @@ html.Append(visitor.RenderTrackingSnippet(cspNonce));
 | `visitor.RenderTrackingSnippet(nonce)`         | A `<script>` reporting each read experiment to varify.js once, first variation read wins. Empty when nothing to track |
 | `visitor.Id`                                   | The id Varify buckets this visitor by, to store next to your own user id. `null` for bots                           |
 | `visitor.NeedsCookieWrite`, `CookieValue`      | Whether to write the cookie, and its value                                                                          |
+| `visitor.HasReadAssignments`                   | Whether `GetAssignment` was called; a response rendered after that must not be stored by a shared cache              |
+| `VarifyVisitor.Untracked()`                    | A visitor without an id who sees the original and tracks nothing, for a request the SDK didn't evaluate             |
 
 ## Options
 
