@@ -1,0 +1,25 @@
+@inject IConfiguration Configuration
+@{
+    var scriptUrl = Configuration["Example:ScriptUrl"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Varify ASP.NET Core example</title>
+    @if (!string.IsNullOrEmpty(scriptUrl))
+    {
+        <script>
+            window.varify = Object.assign(window.varify || {}, { iid: @(Configuration.GetValue<int>("Example:Iid")) });
+            window.dataLayer = window.dataLayer || [];
+        </script>
+        <script src="@scriptUrl"></script>
+    }
+</head>
+<body style="font-family: system-ui; margin: 32px">
+    @RenderBody()
+
+    @* Last in <body>: the page has rendered, so its exposures are recorded. *@
+    <varify-tracking />
+</body>
+</html>

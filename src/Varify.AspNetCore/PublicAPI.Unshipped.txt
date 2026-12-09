@@ -1,1 +1,35 @@
 #nullable enable
+override Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.Process(Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext! context, Microsoft.AspNetCore.Razor.TagHelpers.TagHelperOutput! output) -> void
+override Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper.Process(Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext! context, Microsoft.AspNetCore.Razor.TagHelpers.TagHelperOutput! output) -> void
+static Varify.AspNetCore.VarifyApplicationBuilderExtensions.UseVarify(this Microsoft.AspNetCore.Builder.IApplicationBuilder! app) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Varify.AspNetCore.VarifyHttpContextExtensions.GetVarifyVisitor(this Microsoft.AspNetCore.Http.HttpContext! context) -> Varify.VarifyVisitor!
+static Varify.AspNetCore.VarifyServiceCollectionExtensions.AddVarify(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Varify.VarifyOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.ExperimentId.get -> long
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.ExperimentId.set -> void
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.VariationId.get -> long?
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.VariationId.set -> void
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.VarifyExperimentTagHelper() -> void
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.ViewContext.get -> Microsoft.AspNetCore.Mvc.Rendering.ViewContext!
+Varify.AspNetCore.TagHelpers.VarifyExperimentTagHelper.ViewContext.set -> void
+Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper
+Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper.Nonce.get -> string?
+Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper.Nonce.set -> void
+Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper.VarifyTrackingTagHelper() -> void
+Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper.ViewContext.get -> Microsoft.AspNetCore.Mvc.Rendering.ViewContext!
+Varify.AspNetCore.TagHelpers.VarifyTrackingTagHelper.ViewContext.set -> void
+Varify.AspNetCore.VarifyApplicationBuilderExtensions
+Varify.AspNetCore.VarifyCookieOptions
+Varify.AspNetCore.VarifyCookieOptions.IsEssential.get -> bool
+Varify.AspNetCore.VarifyCookieOptions.IsEssential.set -> void
+Varify.AspNetCore.VarifyCookieOptions.Domain.get -> string?
+Varify.AspNetCore.VarifyCookieOptions.Domain.set -> void
+Varify.AspNetCore.VarifyCookieOptions.MaxAge.get -> System.TimeSpan
+Varify.AspNetCore.VarifyCookieOptions.MaxAge.set -> void
+Varify.AspNetCore.VarifyCookieOptions.Name.get -> string!
+Varify.AspNetCore.VarifyCookieOptions.Name.set -> void
+Varify.AspNetCore.VarifyCookieOptions.SameSite.get -> Microsoft.AspNetCore.Http.SameSiteMode
+Varify.AspNetCore.VarifyCookieOptions.SameSite.set -> void
+Varify.AspNetCore.VarifyCookieOptions.VarifyCookieOptions() -> void
+Varify.AspNetCore.VarifyHttpContextExtensions
+Varify.AspNetCore.VarifyServiceCollectionExtensions

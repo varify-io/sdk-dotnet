@@ -20,11 +20,13 @@ request ──▶ VarifyClient.GetVisitorAsync() ──▶ code calls GetAssignm
                  └─ Evaluator: forced, then stored, then bucketed
 ```
 
-1. **The integration** builds a `VarifyRequest` (cookie value, `varify-force`, user agent) and calls `GetVisitorAsync()` once, before rendering. When `NeedsCookieWrite` is true it writes `CookieValue` and keeps that response out of shared caches.
+1. **The integration** builds a `VarifyRequest` (cookie value, `varify-force`, user agent) and calls `GetVisitorAsync()` once, before rendering. When `NeedsCookieWrite` is true it writes `CookieValue`. It keeps a response out of shared caches that writes the cookie or whose page read an assignment (`HasReadAssignments`).
 2. **Rendering** reads `GetAssignment(experimentId)`. Each first read of an experiment is recorded as an exposure.
 3. **Tracking** happens in the browser, through the snippet `RenderTrackingSnippet()` returns.
 
 `VarifyClient` is a singleton and thread-safe; `VarifyVisitor` belongs to one request and is not.
+
+In `Varify.AspNetCore`, `UseVarify()` is step 1: it stores the visitor in a request feature, which `GetVarifyVisitor()`, the scoped `VarifyVisitor` service and the tag helpers all read, so every read in a request lands on the same visitor. A request the middleware didn't see gets `VarifyVisitor.Untracked()`. When the pipeline runs again (exception handler, status code pages), the middleware keeps the visitor it evaluated. The cookie and `Cache-Control` are written when the response starts: an exception handler's cleared headers don't lose them, the app can't overwrite them, and by then it is known whether the page read an assignment (`HasReadAssignments`), which keeps it out of shared caches.
 
 ## The config
 
