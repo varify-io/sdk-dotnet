@@ -9,4 +9,10 @@
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <ProjectReference Include="../../src/Varify/Varify.csproj" />
   </ItemGroup>
+
+  <!-- .NET Framework has System.Net.Http as a separate assembly, and the SDK's implicit usings leave it out there. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Net.Http" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
 </Project>
