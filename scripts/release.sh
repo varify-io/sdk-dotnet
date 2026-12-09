@@ -24,8 +24,27 @@ set_version() {
     grep -q "<Version>$2</Version>" "$project" || { echo "could not set the version in $project" >&2; exit 1; }
 }
 
+# A run that pushed its tags but failed before creating their GitHub releases left versions that
+# never reached the publish job, and nothing counts as unreleased afterwards.
+catch_up() {
+    for package in $PACKAGES; do
+        tag=$(git describe --tags --abbrev=0 --match "$package@*" 2>/dev/null) || continue
+        if gh release view "$tag" > /dev/null 2>&1; then
+            continue
+        fi
+
+        echo "$tag: catching up on its GitHub release"
+        cliff "$package" --latest --strip all > ".tools/release/$package.md"
+        git worktree add --quiet --detach ".tools/release/$tag" "$tag"
+        dotnet pack ".tools/release/$tag/src/$package/$package.csproj" -c Release -o .tools/release/packages
+        git worktree remove --force ".tools/release/$tag"
+        gh release create "$tag" --verify-tag --title "$tag" --notes-file ".tools/release/$package.md"
+    done
+}
+
 rm -rf .tools/release
 mkdir -p .tools/release/packages
+[ "$DRY_RUN" = 1 ] || catch_up
 tags=''
 
 for package in $PACKAGES; do
