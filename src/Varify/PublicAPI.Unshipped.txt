@@ -1,1 +1,38 @@
 #nullable enable
+const Varify.VarifyRequest.ForceParameterName = "varify-force" -> string!
+Varify.Assignment
+Varify.Assignment.ExperimentId.get -> long
+Varify.Assignment.Is(long variationId) -> bool
+Varify.Assignment.IsOriginal.get -> bool
+Varify.Assignment.Source.get -> Varify.AssignmentSource
+Varify.Assignment.VariationId.get -> long
+Varify.AssignmentSource
+Varify.AssignmentSource.Fallback = 3 -> Varify.AssignmentSource
+Varify.AssignmentSource.Forced = 0 -> Varify.AssignmentSource
+Varify.AssignmentSource.Hash = 2 -> Varify.AssignmentSource
+Varify.AssignmentSource.Stored = 1 -> Varify.AssignmentSource
+Varify.VarifyClient
+Varify.VarifyClient.Dispose() -> void
+Varify.VarifyClient.GetVisitorAsync(Varify.VarifyRequest! request) -> System.Threading.Tasks.ValueTask<Varify.VarifyVisitor!>
+Varify.VarifyClient.VarifyClient(Varify.VarifyOptions! options, System.Net.Http.HttpClient? httpClient = null, Microsoft.Extensions.Logging.ILogger<Varify.VarifyClient!>? logger = null) -> void
+Varify.VarifyOptions
+Varify.VarifyOptions.ConfigUrl.get -> System.Uri?
+Varify.VarifyOptions.ConfigUrl.set -> void
+Varify.VarifyOptions.RefreshInterval.get -> System.TimeSpan
+Varify.VarifyOptions.RefreshInterval.set -> void
+Varify.VarifyOptions.TeamId.get -> string!
+Varify.VarifyOptions.TeamId.set -> void
+Varify.VarifyOptions.Timeout.get -> System.TimeSpan
+Varify.VarifyOptions.Timeout.set -> void
+Varify.VarifyOptions.VarifyOptions() -> void
+Varify.VarifyRequest
+Varify.VarifyRequest.CookieValue.get -> string?
+Varify.VarifyRequest.ForceParameter.get -> string?
+Varify.VarifyRequest.UserAgent.get -> string?
+Varify.VarifyRequest.VarifyRequest(string? cookieValue, string? forceParameter, string? userAgent) -> void
+Varify.VarifyVisitor
+Varify.VarifyVisitor.CookieValue.get -> string!
+Varify.VarifyVisitor.GetAssignment(long experimentId) -> Varify.Assignment!
+Varify.VarifyVisitor.Id.get -> string?
+Varify.VarifyVisitor.NeedsCookieWrite.get -> bool
+Varify.VarifyVisitor.RenderTrackingSnippet(string? nonce = null) -> string!
