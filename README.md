@@ -42,6 +42,8 @@ The container keeps its build output and NuGet cache in Docker volumes, so it do
 task example   # http://localhost:3200
 ```
 
+It reads the team and the experiment from `examples/AspNetCoreApp/appsettings.json`. To use a local laravel-spark, put the config URL into the untracked `appsettings.Local.json` next to it: `{"Varify": {"ConfigUrl": "http://localhost:8000/storage/delivery/ss/KBYQpQERndt9fr.json"}}` (with `DOCKER=1`, `host.docker.internal` instead of `localhost`). `Example:ScriptUrl` and `Example:Iid` load varify.js to see exposures tracked.
+
 ## Contributing
 
 Branches, commits, releases and code rules: [CONTRIBUTING.md](CONTRIBUTING.md). How a request flows through the SDK: [.docs/ARCHITECTURE.md](.docs/ARCHITECTURE.md).

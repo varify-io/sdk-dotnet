@@ -1,11 +1,30 @@
 @page
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <title>Varify ASP.NET Core example</title>
-</head>
-<body>
-    <h1>Varify ASP.NET Core example</h1>
-</body>
-</html>
+@inject IConfiguration Configuration
+@inject VarifyVisitor Visitor
+@{
+    var experimentId = Configuration.GetValue<long>("Example:ExperimentId");
+    var variationId = Configuration.GetValue<long>("Example:VariationId");
+}
+<nav style="display: flex; gap: 16px; margin-bottom: 24px">
+    <a href="/">Reload</a>
+    <a href="/?varify-force=@experimentId-@variationId">Force variation</a>
+    <a href="/?varify-force=@experimentId-0">Force original</a>
+</nav>
+
+<varify-experiment id="@experimentId" variation="@variationId">
+    <button style="background: #16a34a; color: white">Variation @variationId</button>
+</varify-experiment>
+<varify-experiment id="@experimentId" original>
+    <button>Original</button>
+</varify-experiment>
+
+@{
+    var assignment = Visitor.GetAssignment(experimentId);
+}
+<pre>
+experiment:    @experimentId
+variation:     @(assignment.IsOriginal ? "original" : assignment.VariationId)
+source:        @assignment.Source
+visitorId:     @(Visitor.Id ?? "(none, bot)")
+cookieWritten: @Visitor.NeedsCookieWrite
+</pre>

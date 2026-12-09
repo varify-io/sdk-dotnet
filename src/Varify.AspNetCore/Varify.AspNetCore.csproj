@@ -8,5 +8,6 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../Varify/Varify.csproj" />
+    <InternalsVisibleTo Include="Varify.AspNetCore.Tests" />
   </ItemGroup>
 </Project>

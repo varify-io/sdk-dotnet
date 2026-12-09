@@ -4,6 +4,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
     <ProjectReference Include="../../src/Varify.AspNetCore/Varify.AspNetCore.csproj" />
   </ItemGroup>
 </Project>
