@@ -5,7 +5,7 @@ vars:
   # renovate: datasource=docker depName=rhysd/actionlint
   VERSION_ACTIONLINT: "1.7.12"
   # renovate: datasource=docker depName=koalaman/shellcheck
-  VERSION_SHELLCHECK: "v0.11.0"
+  VERSION_SHELLCHECK: "v0.12.0"
   DOCKER:
     sh: command -v dotnet >/dev/null 2>&1 && echo 0 || echo 1
   RUN: '{{if eq .DOCKER "1"}}docker compose run --rm dotnet {{end}}'
