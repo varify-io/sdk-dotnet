@@ -9,6 +9,33 @@ How the SDK assigns and tracks a visitor.
 
 An integration builds on `Varify` and doesn't reach into another integration.
 
+## A request
+
+```
+request ──▶ VarifyClient.GetVisitorAsync() ──▶ code calls GetAssignment() ──▶ RenderTrackingSnippet() ──▶ varify.js
+                 │
+                 ├─ BotDetector: bots get no id and the original, without touching the config
+                 ├─ ConfigSource: the config in memory (see below)
+                 ├─ CookieCodec: decode the `varify` cookie (anonymous when missing or malformed)
+                 └─ Evaluator: forced, then stored, then bucketed
+```
+
+1. **The integration** builds a `VarifyRequest` (cookie value, `varify-force`, user agent) and calls `GetVisitorAsync()` once, before rendering. When `NeedsCookieWrite` is true it writes `CookieValue` and keeps that response out of shared caches.
+2. **Rendering** reads `GetAssignment(experimentId)`. Each first read of an experiment is recorded as an exposure.
+3. **Tracking** happens in the browser, through the snippet `RenderTrackingSnippet()` returns.
+
+`VarifyClient` is a singleton and thread-safe; `VarifyVisitor` belongs to one request and is not.
+
+## The config
+
+Unlike PHP, a .NET app is one long-running process, so `ConfigSource` keeps the config in memory instead of caching it between requests:
+
+- The first request after startup waits for the load, at most `Timeout` (300 ms). Requests arriving meanwhile share that load.
+- Once a config has loaded, it is served without I/O. When it is older than `RefreshInterval` (60 s), the next request starts one background load with a longer timeout and is served the stale config meanwhile.
+- A failed load keeps the last good config. Without one, the config is unavailable: stored assignments are kept, nothing is assigned or tracked. The next attempt waits a few seconds, so an unreachable URL isn't requested by every page view.
+
+There is no timer: an idle app doesn't poll. `ConfigParser` reads the JSON with `JsonDocument`, which needs no reflection (the `net10.0` build is AOT-compatible), and rejects anything without exactly the expected shape.
+
 ## Shared with the other SDKs
 
 These are defined by varify-sdk-js and must match it exactly; see its `.docs/ARCHITECTURE.md`:
@@ -17,3 +44,5 @@ These are defined by varify-sdk-js and must match it exactly; see its `.docs/ARC
 - **Assignment:** forced, then stored, then bucketed. The bucket is `murmur3("{experimentId}:{visitorId}", seed 1) / 2³² × 100`.
 - **The cookie:** `{uid}.{experimentId}-{variationId}_…`, byte-identical across SDKs so they can share it across subdomains. httpOnly, SameSite=Lax, 400 days.
 - **Tracking** happens in the browser: exposures go to `window.varify.trackServerSide`, or queue in `window.varify.serverSideQueue` until varify.js loads.
+
+Where JS and PHP accept different input, .NET follows PHP, the stricter one: a config with an id that isn't a positive integer (`0`, `-1`, `1.0`) is rejected whole, and a cookie with an id over 18 digits is dropped.
