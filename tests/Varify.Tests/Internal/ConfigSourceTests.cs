@@ -124,7 +124,7 @@ public sealed class ConfigSourceTests
 
         var pending = source.GetAsync().AsTask();
         _time.Advance(TimeSpan.FromMilliseconds(300));
-        var config = await pending.WaitAsync(TestContext.Current.CancellationToken);
+        var config = await pending.WaitAsync(Timeout.InfiniteTimeSpan, TimeProvider.System, TestContext.Current.CancellationToken);
 
         Assert.False(config.IsAvailable);
     }
