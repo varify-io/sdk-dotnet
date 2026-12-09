@@ -1,0 +1,26 @@
+services:
+  dotnet:
+    image: mcr.microsoft.com/dotnet/sdk:10.0.202
+    working_dir: /repo
+    volumes:
+      - .:/repo
+      # project.assets.json holds absolute paths, so the container's build output
+      # must not share a folder with the host's.
+      - artifacts:/repo/artifacts
+      - nuget:/root/.nuget/packages
+    environment:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+
+  example:
+    extends: dotnet
+    command: dotnet run --project examples/AspNetCoreApp --no-launch-profile
+    ports:
+      - '3200:3200'
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:3200
+
+volumes:
+  artifacts:
+  nuget:

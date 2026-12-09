@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/examples/">
+    <Project Path="examples/AspNetCoreApp/AspNetCoreApp.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Varify.AspNetCore/Varify.AspNetCore.csproj" />
+    <Project Path="src/Varify/Varify.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Varify.AspNetCore.Tests/Varify.AspNetCore.Tests.csproj" />
+    <Project Path="tests/Varify.Tests/Varify.Tests.csproj" />
+  </Folder>
+</Solution>

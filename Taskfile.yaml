@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+vars:
+  # renovate: datasource=docker depName=rhysd/actionlint
+  VERSION_ACTIONLINT: "1.7.12"
+  # renovate: datasource=docker depName=koalaman/shellcheck
+  VERSION_SHELLCHECK: "v0.11.0"
+  DOCKER:
+    sh: command -v dotnet >/dev/null 2>&1 && echo 0 || echo 1
+  RUN: '{{if eq .DOCKER "1"}}docker compose run --rm dotnet {{end}}'
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  check:
+    desc: "Run what CI runs: format check, build, pack and tests"
+    cmds:
+      - task: format:check
+      - task: pack
+      - task: test
+
+  build:
+    desc: "Build everything in Release"
+    cmds:
+      - "{{.RUN}}dotnet build Varify.slnx -c Release"
+
+  test:
+    desc: "Run the tests. Narrow with: task test -- --project tests/Varify.Tests --filter-class '*EvaluatorTests'"
+    cmds:
+      - "{{.RUN}}dotnet test {{default \"--solution Varify.slnx\" .CLI_ARGS}} -c Release"
+
+  format:
+    desc: "Fix formatting and code style"
+    cmds:
+      - "{{.RUN}}dotnet format Varify.slnx"
+
+  format:check:
+    desc: "Check formatting and code style"
+    cmds:
+      - "{{.RUN}}dotnet format Varify.slnx --verify-no-changes"
+
+  pack:
+    desc: "Build and validate the packages"
+    cmds:
+      - task: build
+      - >-
+        {{.RUN}}sh -c 'for project in src/*/*.csproj;
+        do dotnet pack "$project" -c Release --no-build || exit 1; done'
+
+  example:
+    desc: "Run the example app on http://localhost:3200"
+    cmds:
+      - '{{if eq .DOCKER "1"}}docker compose up example{{else}}dotnet run --project examples/AspNetCoreApp{{end}}'
+
+  lint:
+    desc: "Lint the workflows and shell scripts"
+    cmds:
+      - task: lint:workflows
+      - task: lint:scripts
+
+  lint:workflows:
+    desc: "actionlint over .github/workflows"
+    cmds:
+      - docker run --rm -v "{{.ROOT_DIR}}:/repo" -w /repo rhysd/actionlint:{{.VERSION_ACTIONLINT}}
+
+  lint:scripts:
+    desc: "shellcheck over scripts/"
+    cmds:
+      - docker run --rm -v "{{.ROOT_DIR}}:/mnt" -w /mnt koalaman/shellcheck:{{.VERSION_SHELLCHECK}} scripts/*.sh

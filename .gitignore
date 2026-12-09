@@ -1,0 +1,12 @@
+/artifacts/
+bin/
+obj/
+/.tools/cache/
+/.tools/release/
+*.user
+.vs/
+.idea/
+.DS_Store
+.claude/settings.local.json
+AGENTS.local.md
+appsettings.Local.json

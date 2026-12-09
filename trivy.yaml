@@ -1,0 +1,9 @@
+exit-code: 1
+
+scan:
+  skip-dirs:
+    - artifacts
+    - .tools
+  skip-files:
+    - '**/.env'
+    - '**/appsettings.Local.json'
