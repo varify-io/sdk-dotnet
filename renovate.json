@@ -34,6 +34,11 @@
       "groupName": "nuget dependencies",
       "matchManagers": ["nuget"],
       "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Minimums a customer's app must resolve, kept low on purpose; NuGet audit fails the build on a vulnerable one",
+      "matchPackageNames": ["Microsoft.Bcl.TimeProvider", "Microsoft.Extensions.Logging.Abstractions", "System.Text.Json"],
+      "enabled": false
     }
   ]
 }
