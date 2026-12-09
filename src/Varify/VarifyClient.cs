@@ -75,7 +75,7 @@ public sealed class VarifyClient : IDisposable
         Argument.NotNull(request, nameof(request));
         if (BotDetector.IsBot(request.UserAgent))
         {
-            return new VarifyVisitor(null);
+            return VarifyVisitor.Untracked();
         }
 
         var config = await _configSource.GetAsync().ConfigureAwait(false);
